@@ -93,12 +93,14 @@ Sources: https://console.groq.com/docs/models , https://console.groq.com/docs/ba
 
 | Provider | Cache read | Cache write fee | Batch | Caching + batch stack? |
 |---|---|---|---|---|
-| OpenAI | listed per model | 1.25x (30 min) or 2.5x (12 h), derived | 50% | Not stated on the pages we read; assume yes but flag |
+| OpenAI | listed per model | 1.25x (30 min) or 2.5x (12 h), derived | 50% | Not stated on the pages we read. The engine assumes NO (conservative) |
 | Anthropic | 0.1x, or 0.05x on Opus 5.5 / Sonnet 5.5 | 1.25x (5 min), 2x (1 h) | 50% | Yes (stated) |
-| Google | listed per model | none on implicit; storage fee on explicit | 50% | Batch has its own cached price |
-| Mistral | listed per model | none stated | 50% | Not stated |
-| DeepSeek | automatic, listed | none | none | n/a |
-| Groq | 50% | none | 50% | No (stated) |
+| Google | listed per model | none on implicit; storage fee on explicit | 50% | Yes. The page lists a separate batch price for cached input |
+| Mistral | listed per model | none stated | 50% | Not stated on the pages we read. The engine assumes NO (conservative) |
+| DeepSeek | automatic, listed | none | none | n/a (no batch API) |
+| Groq | 50% | none | 50% | No (stated on both Groq docs pages) |
+
+How the engine uses the last column (`batchStacksWithCache` in `data/models.ts`): where the answer is Yes, batch pricing and caching are combined on the batchable share of requests. Where the answer is No or "not stated", the engine applies only the better of the two to that share, so savings are never overstated. If a provider later documents that the two combine, change the flag to `true` for that provider's models and update this table.
 
 ## 3. Official source list
 

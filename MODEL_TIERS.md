@@ -2,9 +2,9 @@
 
 Models are grouped into quality tiers, and each task type has a minimum tier. The cost engine uses this to decide which cheaper models are a fair swap.
 
-- **Status:** DRAFT, 17 December 2026. Re-check scores before submission.
-- **Evidence:** the Artificial Analysis (AA) Intelligence Index, an independent leaderboard that scores many models on one scale: https://artificialanalysis.ai/leaderboards/models . Scores below were read from that page on 2026-12-17.
-- **Caveat:** the page did not show its index version or date, and the scores are for specific reasoning settings (Max, High, Low). AA's own v5 announcement ( https://artificialanalysis.ai/es/articles/artificial-analysis-intelligence-index-v5 ) says most open-weight models score under 10 on v5, which does not match every score below. The DeepSeek, Mistral and gpt-oss scores may come from a different index version. Treat the open-weight rows as provisional and re-check them.
+- **Status:** 20 December 2026. All 20 placements now have a score; none are provisional.
+- **Evidence:** the Artificial Analysis (AA) Intelligence Index, an independent leaderboard that scores many models on one scale: https://artificialanalysis.ai/leaderboards/models . Most scores below were read from that page on 2026-12-17. Four models missing from it were looked up on their own AA model pages on 2026-12-20 (linked in the table).
+- **Caveat:** the page did not show its index version or date, and the scores are for specific reasoning settings (Max, High, Low). AA's own v5 announcement ( https://artificialanalysis.ai/es/articles/artificial-analysis-intelligence-index-v5 ) says most open-weight models score under 10 on v5, which does not match every score below. The DeepSeek, Mistral and gpt-oss scores may come from a different index version. AA re-versions its index often, so the same model can show different scores on different AA pages. That is why a few rows give a range. Re-check the borderline rows before submission.
 
 ## 1. Tier definitions
 
@@ -37,12 +37,13 @@ Tiers are set by score bands, not by model names or prices. A model's price does
 | Mistral | Mistral Medium 3.5 | 5 | T4 | AA leaderboard (check version) |
 | Mistral | Mistral Small 4 | 4 | T4 | AA leaderboard ("Small 4 Reasoning") |
 | Groq (open) | openai/gpt-oss-120b | 4 | T4 | AA leaderboard (check version) |
-| Google | gemini-3.8-flash | not shown | T2 (PROVISIONAL) | Not on the page we read. Replace with its AA score |
-| Mistral | Ministral 3 (3B) | not shown | T4 (PROVISIONAL) | AA lists it among the lowest cost per task: https://artificialanalysis.ai/leaderboards/models |
-| Groq (open) | openai/gpt-oss-20b | not shown | T4 (PROVISIONAL) | Replace with AA score: https://artificialanalysis.ai/providers/groq |
-| Groq (open) | Qwen3.8-27B (preview) | not shown | T3 (PROVISIONAL) | Preview model, no score found |
+| Google | gemini-3.8-flash | 59 | T2 (upper edge) | [AA model page](https://artificialanalysis.ai/models/gemini-3-8-flash), high reasoning (medium 57, low 52), index v4.1.1. Some newer v5 pages show lower numbers because the scale changed |
+| Mistral | Ministral 3 (3B) | 7 | T4 | [AA model page](https://artificialanalysis.ai/models/ministral-3-3b). Other AA pages show 5 or 6. Every reading is under 20 |
+| Groq (open) | openai/gpt-oss-20b | 14 | T4 | [AA model page](https://artificialanalysis.ai/models/gpt-oss-20b-low), low reasoning. High reasoning is not scored on the current index. An old 2025 score of 48 is from a legacy index and is not comparable |
+| Groq (open) | Qwen3.8-27B (preview) | 35 | T3 | [AA model page](https://artificialanalysis.ai/models/qwen3-8-27b-non-reasoning), non-reasoning mode. Reasoning modes score 44 to 52 (T2). We do not know which mode Groq runs, so we use the cautious T3. Preview model |
 
 ### Things worth knowing
+- **Borderline:** deepseek-flash is T2 at 41, but AA pages show 38 to 41 depending on the index version, and the T2/T3 line is 40. It could be T3 on a stricter reading.
 - Price and quality do not line up. DeepSeek Flash (41) scores higher than DeepSeek Pro (23) while costing less, and Mistral Large 4 scores 26 while Claude Sonnet 5.5 scores 55 at a higher price. The engine should compare tier and price separately, never assume the pricier model is better.
 - DeepSeek has only two current models, so it has no true "mid-tier". Mention this in the report.
 - Groq's Llama models have no public price, so they are excluded.
@@ -65,4 +66,4 @@ A model qualifies for a workload line if its tier number is the minimum tier or 
 ## 4. How to refresh this file
 1. Open https://artificialanalysis.ai/leaderboards/models and search each model.
 2. Update the score, then re-apply the tier bands in section 1.
-3. Replace every PROVISIONAL row and add the AA page link for that model.
+3. Add the AA page link for any new model, and note the reasoning setting the score is for.

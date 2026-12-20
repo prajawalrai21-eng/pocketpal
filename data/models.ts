@@ -191,8 +191,8 @@ export const MODELS: ModelInfo[] = [
     provider: "google",
     name: "gemini-3.8-flash",
     tier: 2,
-    tierProvisional: true,
-    aaScore: null,
+    tierProvisional: false,
+    aaScore: 59, // AA index v4.1.1, high reasoning (medium 57, low 52)
     inputPerM: 0.75,
     outputPerM: 3.75,
     cachedInputPerM: 0.075,
@@ -200,7 +200,7 @@ export const MODELS: ModelInfo[] = [
     batchDiscount: 0.5,
     batchStacksWithCache: true,
     notes:
-      "Price rises to 1.50 in / 7.50 out on 1 Jan 2027. Explicit-cache storage fee ignored.",
+      "Price rises to 1.50 in / 7.50 out on 1 Jan 2027. Explicit-cache storage fee ignored. Score: https://artificialanalysis.ai/models/gemini-3-8-flash",
     sourceUrl: GOOGLE,
   },
   {
@@ -273,15 +273,16 @@ export const MODELS: ModelInfo[] = [
     provider: "mistral",
     name: "Ministral 3 (3B)",
     tier: 4,
-    tierProvisional: true,
-    aaScore: null,
+    tierProvisional: false,
+    aaScore: 7, // AA model page; other AA pages show 5 to 6. All are under 20, so T4
     inputPerM: 0.1,
     outputPerM: 0.1,
     cachedInputPerM: 0.01,
     cacheWriteMultiplier: 1,
     batchDiscount: 0.5,
     batchStacksWithCache: false,
-    notes: "Cached price comes from a second Mistral page; verify.",
+    notes:
+      "Cached price comes from a second Mistral page; verify. Score: https://artificialanalysis.ai/models/ministral-3-3b",
     sourceUrl: "https://docs.mistral.ai/models/pricing",
   },
 
@@ -315,7 +316,8 @@ export const MODELS: ModelInfo[] = [
     cacheWriteMultiplier: 1,
     batchDiscount: 0,
     batchStacksWithCache: false,
-    notes: "Peak-hour price used (conservative). No batch API.",
+    notes:
+      "Peak-hour price used (conservative). No batch API. Borderline tier: AA pages show 38 to 41 and the T2/T3 line is 40.",
     sourceUrl: DEEPSEEK,
   },
 
@@ -341,15 +343,16 @@ export const MODELS: ModelInfo[] = [
     provider: "groq",
     name: "gpt-oss-20b",
     tier: 4,
-    tierProvisional: true,
-    aaScore: null,
+    tierProvisional: false,
+    aaScore: 14, // AA, low reasoning. High reasoning is not scored on the current index
     inputPerM: 0.17,
     outputPerM: 0.36,
     cachedInputPerM: 0.085,
     cacheWriteMultiplier: 1,
     batchDiscount: 0.5,
     batchStacksWithCache: false,
-    notes: "Cached input is 50% off. Batch and caching do not stack.",
+    notes:
+      "Cached input is 50% off. Batch and caching do not stack. Score: https://artificialanalysis.ai/models/gpt-oss-20b-low",
     sourceUrl: GROQ,
   },
   {
@@ -357,15 +360,16 @@ export const MODELS: ModelInfo[] = [
     provider: "groq",
     name: "Qwen3.8-27B (preview)",
     tier: 3,
-    tierProvisional: true,
-    aaScore: null,
+    tierProvisional: false,
+    aaScore: 35, // AA, non-reasoning mode. Reasoning modes score 44 to 52 (T2); T3 is the cautious choice
     inputPerM: 0.8,
     outputPerM: 4.0,
     cachedInputPerM: null,
     cacheWriteMultiplier: 1,
     batchDiscount: 0.5,
     batchStacksWithCache: false,
-    notes: "Preview model. Caching is only offered on the gpt-oss models.",
+    notes:
+      "Preview model. Caching is only offered on the gpt-oss models. Score: https://artificialanalysis.ai/models/qwen3-8-27b-non-reasoning",
     sourceUrl: GROQ,
   },
 ];

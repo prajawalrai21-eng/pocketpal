@@ -41,11 +41,11 @@ export default function ShareButton({ lines }: { lines: WorkloadInput["lines"] }
   }
 
   return (
-    <section aria-labelledby="share-heading" className="mt-10 rounded-lg border border-gray-300 p-5">
-      <h2 id="share-heading" className="text-lg font-semibold text-gray-900">
+    <section aria-labelledby="share-heading" className="mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-6">
+      <h2 id="share-heading" className="text-xl font-bold text-stone-900">
         Share this report
       </h2>
-      <p className="mt-1 text-sm text-gray-700">
+      <p className="mt-1 text-sm text-stone-700">
         Make a public link to these results. It never includes an email address or company name.
       </p>
 
@@ -54,12 +54,12 @@ export default function ShareButton({ lines }: { lines: WorkloadInput["lines"] }
           type="button"
           onClick={create}
           disabled={status === "saving"}
-          className="mt-3 rounded border border-gray-500 px-4 py-2 text-sm font-medium text-gray-900 disabled:bg-gray-200"
+          className="mt-4 rounded-full border border-stone-400 bg-white px-5 py-2.5 text-sm font-medium text-stone-900 hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800 disabled:bg-stone-200"
         >
           {status === "saving" ? "Creating link..." : "Create shareable link"}
         </button>
       ) : (
-        <div className="mt-3 flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <label htmlFor="share-url" className="sr-only">
             Shareable link
           </label>
@@ -68,18 +68,18 @@ export default function ShareButton({ lines }: { lines: WorkloadInput["lines"] }
             readOnly
             value={url}
             onFocus={(e) => e.currentTarget.select()}
-            className="min-w-0 flex-1 rounded border border-gray-400 bg-white px-3 py-2 text-sm text-gray-900"
+            className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700/30"
           />
           <button
             type="button"
             onClick={copy}
-            className="rounded bg-gray-900 px-4 py-2 text-sm font-semibold text-white"
+            className="rounded-full bg-green-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
           >
             Copy link
           </button>
         </div>
       )}
-      <p role="status" aria-live="polite" className="mt-2 text-sm text-gray-800">
+      <p role="status" aria-live="polite" className="mt-2 text-sm text-stone-800">
         {message}
       </p>
     </section>

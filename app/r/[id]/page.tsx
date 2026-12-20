@@ -20,20 +20,32 @@ export const metadata: Metadata = {
 
 export default function ReportPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <main className="mx-auto max-w-3xl p-6 sm:p-8">
-      <h1 className="text-3xl font-bold text-gray-900">AI cost savings report</h1>
-      <p className="mt-2 mb-8 text-gray-700">
-        This report was created with {APP_NAME}. It shows no personal details.
-      </p>
-      <Suspense fallback={<p className="text-gray-700">Loading report...</p>}>
-        <ReportBody params={params} />
-      </Suspense>
-      <p className="mt-10">
-        <a href="/" className="text-blue-800 underline">
-          Calculate your own savings
-        </a>
-      </p>
-    </main>
+    <div className="min-h-screen bg-stone-100">
+      <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
+        <header className="rounded-3xl bg-green-900 px-6 py-8 text-white sm:px-10 sm:py-10">
+          <p className="inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-medium text-green-50">
+            Shared report
+          </p>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">AI cost savings report</h1>
+          <p className="mt-2 text-green-100">
+            This report was created with {APP_NAME}. It shows no personal details.
+          </p>
+        </header>
+        <div className="mt-6">
+          <Suspense fallback={<p className="text-stone-700">Loading report...</p>}>
+            <ReportBody params={params} />
+          </Suspense>
+        </div>
+        <p className="mt-8">
+          <a
+            href="/"
+            className="inline-block rounded-full bg-green-800 px-6 py-2.5 text-sm font-semibold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+          >
+            Calculate your own savings
+          </a>
+        </p>
+      </main>
+    </div>
   );
 }
 

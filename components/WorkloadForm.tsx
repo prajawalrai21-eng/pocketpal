@@ -219,7 +219,7 @@ export default function WorkloadForm() {
   return (
     <div>
       <section className="mb-8 rounded-2xl bg-green-50 p-5 ring-1 ring-green-200 sm:p-6">
-        <h2 className="text-xl font-semibold text-stone-900">Describe your usage (optional)</h2>
+        <h2 className="text-xl font-bold text-stone-900">Describe your usage (optional)</h2>
         <p className="mt-1 text-sm text-stone-700">
           Write it in plain English and an AI will fill in the form for you. You can then check and
           change every value. The AI only reads your text; it never works out the costs.

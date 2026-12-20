@@ -36,7 +36,7 @@ const PROVIDER_LABELS: Record<string, string> = {
 };
 
 const INPUT_CLASS =
-  "mt-1 w-full rounded border border-gray-400 bg-white px-3 py-2 text-gray-900";
+  "mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-stone-900 shadow-sm focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700/30";
 
 // A label, a control, and a message line (error in red, otherwise a hint).
 // Defined outside the form component so React keeps the same input while you type.
@@ -51,7 +51,7 @@ function Field(props: {
   const { id, label, hint, error, note, children } = props;
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-900">
+      <label htmlFor={id} className="block text-sm font-medium text-stone-900">
         {label}
       </label>
       {children}
@@ -62,7 +62,7 @@ function Field(props: {
             ? "mt-1 text-sm text-red-700"
             : note
               ? "mt-1 text-sm font-medium text-amber-900"
-              : "mt-1 text-xs text-gray-600"
+              : "mt-1 text-xs text-stone-600"
         }
       >
         {error ?? (note ? `\u26A0 ${note.text}` : (hint ?? ""))}
@@ -218,13 +218,13 @@ export default function WorkloadForm() {
 
   return (
     <div>
-      <section className="mb-10 rounded-lg border border-gray-300 p-4">
-        <h2 className="text-lg font-semibold text-gray-900">Describe your usage (optional)</h2>
-        <p className="mt-1 text-sm text-gray-700">
+      <section className="mb-8 rounded-2xl bg-green-50 p-5 ring-1 ring-green-200 sm:p-6">
+        <h2 className="text-xl font-semibold text-stone-900">Describe your usage (optional)</h2>
+        <p className="mt-1 text-sm text-stone-700">
           Write it in plain English and an AI will fill in the form for you. You can then check and
           change every value. The AI only reads your text; it never works out the costs.
         </p>
-        <label htmlFor="intake-text" className="mt-3 block text-sm font-medium text-gray-900">
+        <label htmlFor="intake-text" className="mt-4 block text-sm font-medium text-stone-900">
           Your description
         </label>
         <textarea
@@ -237,14 +237,14 @@ export default function WorkloadForm() {
           placeholder="Example: We run a support chatbot on Claude Sonnet 5.5, about 1,000 chats a day, each with a 3,000 token prompt and 400 tokens of answer."
         />
         <div className="mt-1 flex items-center justify-between gap-4">
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-stone-600">
             {intakeText.length} / {MAX_INPUT_CHARS} characters
           </p>
           <button
             type="button"
             onClick={runIntake}
             disabled={intakeStatus === "loading" || intakeText.trim().length === 0}
-            className="rounded bg-gray-900 px-4 py-2 text-sm font-semibold text-white disabled:bg-gray-500"
+            className="rounded-full bg-green-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800 disabled:bg-stone-500"
           >
             {intakeStatus === "loading" ? "Reading..." : "Fill the form with AI"}
           </button>
@@ -252,7 +252,7 @@ export default function WorkloadForm() {
         <p
           role="status"
           aria-live="polite"
-          className={intakeStatus === "error" ? "mt-2 text-sm text-red-700" : "mt-2 text-sm text-gray-800"}
+          className={intakeStatus === "error" ? "mt-2 text-sm text-red-700" : "mt-2 text-sm text-stone-800"}
         >
           {intakeMessage}
         </p>
@@ -260,11 +260,11 @@ export default function WorkloadForm() {
 
       <form onSubmit={onSubmit} noValidate className="space-y-8">
         {lines.map((_, i) => (
-          <fieldset key={i} className="rounded-lg border border-gray-300 p-4">
-            <legend className="px-2 text-sm font-semibold text-gray-900">
+          <fieldset key={i} className="rounded-2xl border-0 bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-6">
+            <legend className="float-left mb-4 rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-900">
               Workload {i + 1}
             </legend>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="clear-both grid gap-5 sm:grid-cols-2">
               {selectField(
                 i,
                 "modelId",
@@ -313,7 +313,7 @@ export default function WorkloadForm() {
               <button
                 type="button"
                 onClick={() => setLines((prev) => prev.filter((_, idx) => idx !== i))}
-                className="mt-4 text-sm text-red-700 underline"
+                className="mt-5 text-sm font-medium text-red-700 underline"
               >
                 Remove workload {i + 1}
               </button>
@@ -328,14 +328,14 @@ export default function WorkloadForm() {
             <button
               type="button"
               onClick={() => setLines((prev) => [...prev, emptyLine()])}
-              className="rounded border border-gray-500 px-4 py-2 text-sm font-medium text-gray-900"
+              className="rounded-full border border-stone-400 bg-white px-5 py-2.5 text-sm font-medium text-stone-900 hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
             >
               Add another workload
             </button>
           )}
           <button
             type="submit"
-            className="rounded bg-blue-700 px-5 py-2 text-sm font-semibold text-white"
+            className="rounded-full bg-green-800 px-6 py-2.5 text-sm font-semibold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
           >
             Calculate savings
           </button>

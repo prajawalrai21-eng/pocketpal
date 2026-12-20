@@ -19,28 +19,76 @@ export function renderOgImage(report: Report | null) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0f172a",
+          background: "#14532d",
           color: "#ffffff",
           padding: 64,
         }}
       >
-        <div style={{ display: "flex", fontSize: 36, color: "#93c5fd" }}>{APP_NAME}</div>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <svg width="72" height="72" viewBox="0 0 40 40">
+            <rect width="40" height="40" rx="12" fill="#dcfce7" />
+            <path
+              d="M10 14l7 7 5-5 8 8"
+              stroke="#14532d"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            />
+            <path
+              d="M24 24h6v-6"
+              stroke="#14532d"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            />
+          </svg>
+          <div style={{ display: "flex", marginLeft: 20, fontSize: 48, fontWeight: 700 }}>{APP_NAME}</div>
+        </div>
+
         {report ? (
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 40, color: "#cbd5e1" }}>Potential savings</div>
-            <div style={{ display: "flex", fontSize: 120, fontWeight: 700, color: "#4ade80" }}>
-              {money(report.annualSavings)} a year
+            <div style={{ display: "flex", fontSize: 40, color: "#bbf7d0" }}>You could save about</div>
+            <div style={{ display: "flex", alignItems: "baseline", fontSize: 140, fontWeight: 800 }}>
+              {money(report.annualSavings)}
+              <span style={{ marginLeft: 20, fontSize: 52, fontWeight: 600, color: "#bbf7d0" }}>a year</span>
             </div>
-            <div style={{ display: "flex", fontSize: 40, marginTop: 16, color: "#e2e8f0" }}>
-              {money(report.currentTotal)} a month down to {money(report.optimisedTotal)}
+            <div style={{ display: "flex", marginTop: 24 }}>
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 34,
+                  padding: "12px 28px",
+                  borderRadius: 999,
+                  background: "rgba(255,255,255,0.15)",
+                }}
+              >
+                Now {money(report.currentTotal)} a month
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 34,
+                  marginLeft: 20,
+                  padding: "12px 28px",
+                  borderRadius: 999,
+                  background: "#dcfce7",
+                  color: "#14532d",
+                  fontWeight: 700,
+                }}
+              >
+                After {money(report.optimisedTotal)} a month
+              </div>
             </div>
           </div>
         ) : (
-          <div style={{ display: "flex", fontSize: 72, fontWeight: 700 }}>
-            How much could you save on AI API bills?
+          <div style={{ display: "flex", fontSize: 76, fontWeight: 800, lineHeight: 1.1 }}>
+            How much could you save on your AI API bill?
           </div>
         )}
-        <div style={{ display: "flex", fontSize: 28, color: "#94a3b8" }}>
+
+        <div style={{ display: "flex", fontSize: 28, color: "#bbf7d0" }}>
           Estimates use list prices and stated assumptions.
         </div>
       </div>

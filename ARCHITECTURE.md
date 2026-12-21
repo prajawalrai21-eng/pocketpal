@@ -20,6 +20,28 @@ Open /r/<id>    <-- server-rendered report + preview image <------  Supabase Pos
 Rate limit counters                                              -->  Upstash Redis
 ```
 
+### Data flow, from plain English to final report
+
+```mermaid
+flowchart TD
+  A[Visitor types a description] --> B[POST /api/intake]
+  B --> C{Under 1,500 characters and under the rate limits?}
+  C -- no --> M[Friendly message, manual form]
+  C -- yes --> D[Gemini reads the text and returns JSON]
+  D --> E[cleanLines: Zod checks every field]
+  E --> F[Form filled in, guesses marked, blanks flagged]
+  D -. AI fails .-> M
+  M --> F
+  F --> G[Visitor reviews, edits, presses Calculate]
+  G --> H[optimizeWorkload: downgrade, caching, batch, routing, Meterline]
+  H --> I[Results page: headline numbers, per-line reasons, top 3, lever chart]
+  I --> J[Share: server recalculates and saves to Supabase]
+  J --> K[Public page /r/id with preview image]
+  I --> L[Lead form: saved to Supabase, confirmation email via Resend]
+```
+
+The AI appears once, at the start, and only fills in a form. Everything after the visitor presses Calculate is plain TypeScript.
+
 Three principles run through the design:
 
 1. **The AI only reads, code does the maths.** The LLM turns text into form fields. Every number in the results comes from TypeScript in `lib/`.
@@ -120,8 +142,37 @@ The product is called PocketPal. The name and tagline live in one file (`lib/bra
 ## 9. Known limitations and next steps
 
 - Prices are list prices as of 2026-12-17 and change often. `DATA_AS_OF` is shown on every results page.
-- Some models have a provisional quality tier where no benchmark or documentation link was found. These are marked on the results and are never used as a routing target.
+- Quality tiers come from the Artificial Analysis index, which is re-versioned often, so scores differ between its pages. `deepseek-flash` is a borderline T2 (scores of 38 to 41 against a cut of 40), and `MODEL_TIERS.md` says so.
+- The AI call has no explicit timeout of its own; latency is bounded by short input and output caps and the platform's function limit (see section 10). Adding an abort timer that falls back to the manual form is a next step.
 - The rate limit uses fixed time slots, so a visitor can use up the limit at the end of one slot and again at the start of the next.
 - Visitor IP addresses come from the `x-forwarded-for` header, which Vercel sets itself. Behind a different host this should be revisited.
 - Transactional email to arbitrary addresses needs a verified domain (see section 6).
 - Bonus items from the brief were left until the MVP worked end to end.
+
+## 10. How LLM cost and latency are kept bounded
+
+**Cost.** One AI call happens per "read my description" press, and nowhere else.
+
+| Bound | Value | Effect |
+|---|---|---|
+| Input per call | at most 1,500 characters, plus a fixed system prompt (roughly 700 tokens, estimated) | A call can never be large |
+| Output per call | at most 1,500 tokens (`maxOutputTokens`) | The reply can never be large |
+| Calls per visitor | 5 per 10 minutes | One person cannot loop the endpoint |
+| Calls in total | 300 per day | A hard daily ceiling for all visitors |
+| Key type | Google AI Studio free tier, no billing account | The provider refuses requests instead of charging |
+
+Even if the free tier were replaced by a paid one at the model's list price (about $0.30 per 1M input and $2.50 per 1M output tokens), 300 calls of roughly 1,000 input and 500 output tokens would cost about $0.50 a day, well below the brief's $5 limit.
+
+**Latency.** The page waits for one short model call (a small prompt and a short JSON reply), and a fallback model is tried only if the first fails. Everything else is pure arithmetic that runs in milliseconds, so the results appear instantly after the visitor presses Calculate. If the AI is slow or down, the visitor can fill in the form by hand at any time.
+
+## 11. What would change at 10,000 reports a day
+
+10,000 reports a day is about one every nine seconds on average, and perhaps 1 to 2 a second at a busy peak. The cost engine is not the problem: it is a few milliseconds of CPU per report. These parts would break first, in this order:
+
+1. **The AI free tier.** Its daily request limits are lower than that, and the app's own cap is 300 a day. Move to a paid tier with a budget and alerts, raise the cap, and cache answers for repeated descriptions. At about 1,500 input and 300 output tokens per call, 10,000 calls cost roughly $12 a day (15M input tokens at $0.30 and 3M output tokens at $2.50 per 1M).
+2. **Database size and writes.** Every shared report is a row. Keep only shared reports (already the case), store the input and not the full result, add an expiry for old reports, and move off the free plan.
+3. **Rate-limit counters.** Each request makes one to three Redis commands, which would exceed a free plan. Move to a paid plan or a token-bucket limiter at the edge.
+4. **Email.** Confirmation emails need a verified domain and a paid plan, and sending should move to a queue with retries.
+5. **Preview images.** Generated on demand today. At this scale they should be cached at the CDN (long cache headers) so each report renders its image once.
+
+Not changing: the cost engine and the report page, which are stateless, so more traffic only means more server instances.

@@ -48,6 +48,14 @@ Tiers are set by score bands, not by model names or prices. A model's price does
 - DeepSeek has only two current models, so it has no true "mid-tier". Mention this in the report.
 - Groq's Llama models have no public price, so they are excluded.
 
+### Where we had to use judgment
+- **Tier bands.** The cut points (60, 40 and 20) are our own choice. Artificial Analysis publishes scores, not tiers.
+- **Scores differ between index versions.** The same model can show different numbers on different Artificial Analysis pages. We used the number on the model's own page and listed the range where it differed.
+- **Reasoning setting.** Scores are for a specific reasoning setting (for example "high" or "low"). Where we did not know which setting a provider runs, we used the cautious reading: Qwen3.8-27B on Groq is T3 from its non-reasoning score, although its reasoning modes score in T2.
+- **Borderline model.** `deepseek-flash` scores 38 to 41 across pages and the T2/T3 cut is 40. We placed it in T2 using the score on the current model page.
+- **No true mid-tier for DeepSeek.** It has only two current models.
+- **Minimum tier per task.** The table in section 3 is a policy assumption, not a benchmark result.
+
 ## 3. Minimum tier by task type and quality requirement
 
 This table is OUR POLICY (an assumption), not a published benchmark. The reasoning: simple, well-defined jobs rarely need top models, while open-ended reasoning does.

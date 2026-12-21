@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ResultsView from "../../../components/ResultsView";
@@ -37,12 +38,12 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
           </Suspense>
         </div>
         <p className="mt-8">
-          <a
+          <Link
             href="/"
             className="inline-block rounded-full bg-green-800 px-6 py-2.5 text-sm font-semibold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
           >
             Calculate your own savings
-          </a>
+          </Link>
         </p>
       </main>
     </div>

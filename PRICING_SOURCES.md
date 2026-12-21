@@ -1,10 +1,82 @@
 # PRICING_SOURCES.md
 
-Every price in the cost engine must trace back to an official page listed here.
+Every price in the cost engine, with the official page it comes from and the date it was checked. Prices are USD per 1M tokens, standard (real-time) processing, short context, unless noted.
 
-- **Units:** USD per 1M tokens, standard (real-time) processing, short context, unless noted.
-- **Collected:** 17 December 2026. Some pages were read from a stored copy; the copy date is noted per provider.
-- **Status:** DRAFT. Re-open each source link before submission and confirm the numbers still match. Prices and model lineups change often.
+- **Checked dates:** pages were read on 2026-12-17. The Anthropic page was opened again on 2026-12-20 and matched. Prices change often, so re-open a link before relying on a number.
+- **Where a number is derived:** OpenAI cache-write prices and the batch discounts are listed on the pages as shown in the detail tables in section 1; where we derived a value (for example a write price as a multiple of the input price) the detail tables say so.
+- **Where a page does not say:** whether batch and caching combine is stated per provider in section 2. When unstated, the engine assumes they do not.
+
+## Price list (every number in `data/models.ts`)
+
+### OpenAI
+- gpt-6.3-astra: input $8 / output $40 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- Prompt caching (gpt-6.3-astra): write $10 / read $0.4 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- Batch (gpt-6.3-astra): 50% off input and output — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- gpt-6.2-sol: input $2 / output $10 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- Prompt caching (gpt-6.2-sol): write $2.5 / read $0.1 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- Batch (gpt-6.2-sol): 50% off input and output — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- gpt-6.1-terra: input $1 / output $5 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- Prompt caching (gpt-6.1-terra): write $1.25 / read $0.05 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- Batch (gpt-6.1-terra): 50% off input and output — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- gpt-6-luna: input $0.1 / output $0.5 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- Prompt caching (gpt-6-luna): write $0.125 / read $0.01 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+- Batch (gpt-6-luna): 50% off input and output — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
+
+### Anthropic
+- Claude Fable 5.2: input $8 / output $40 per 1M tokens — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Prompt caching (Claude Fable 5.2): write $10 / read $0.2 per 1M tokens — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Batch (Claude Fable 5.2): 50% off input and output — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Claude Opus 5.5: input $4 / output $20 per 1M tokens — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Prompt caching (Claude Opus 5.5): write $5 / read $0.2 per 1M tokens — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Batch (Claude Opus 5.5): 50% off input and output — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Claude Sonnet 5.5: input $2 / output $10 per 1M tokens — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Prompt caching (Claude Sonnet 5.5): write $2.5 / read $0.1 per 1M tokens — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Batch (Claude Sonnet 5.5): 50% off input and output — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Claude Haiku 5.5: input $0.1 / output $0.5 per 1M tokens — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Prompt caching (Claude Haiku 5.5): write $0.125 / read $0.01 per 1M tokens — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+- Batch (Claude Haiku 5.5): 50% off input and output — https://platform.claude.com/docs/about-claude/pricing — checked 2026-12-20
+
+### Google
+- gemini-4-argon: input $4 / output $20 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- Prompt caching (gemini-4-argon): no separate write fee / read $0.2 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- Batch (gemini-4-argon): 50% off input and output — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- gemini-3.8-flash: input $0.75 / output $3.75 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- Prompt caching (gemini-3.8-flash): no separate write fee / read $0.075 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- Batch (gemini-3.8-flash): 50% off input and output — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- gemini-3.5-flash-lite: input $0.3 / output $2.5 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- Prompt caching (gemini-3.5-flash-lite): no separate write fee / read $0.03 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+- Batch (gemini-3.5-flash-lite): 50% off input and output — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-17
+
+### Mistral
+- Mistral Large 4: input $0.7 / output $2.1 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-17
+- Prompt caching (Mistral Large 4): no separate write fee / read $0.07 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-17
+- Batch (Mistral Large 4): 50% off input and output — https://docs.mistral.ai/inference/pricing — checked 2026-12-17
+- Mistral Medium 3.5: input $1.5 / output $7.5 per 1M tokens — https://docs.mistral.ai/models/pricing — checked 2026-12-17
+- Prompt caching (Mistral Medium 3.5): no separate write fee / read $0.15 per 1M tokens — https://docs.mistral.ai/models/pricing — checked 2026-12-17
+- Batch (Mistral Medium 3.5): 50% off input and output — https://docs.mistral.ai/models/pricing — checked 2026-12-17
+- Mistral Small 4: input $0.15 / output $0.6 per 1M tokens — https://docs.mistral.ai/models/pricing — checked 2026-12-17
+- Prompt caching (Mistral Small 4): no separate write fee / read $0.015 per 1M tokens — https://docs.mistral.ai/models/pricing — checked 2026-12-17
+- Batch (Mistral Small 4): 50% off input and output — https://docs.mistral.ai/models/pricing — checked 2026-12-17
+- Ministral 3 (3B): input $0.1 / output $0.1 per 1M tokens — https://docs.mistral.ai/models/pricing — checked 2026-12-17
+- Prompt caching (Ministral 3 (3B)): no separate write fee / read $0.01 per 1M tokens — https://docs.mistral.ai/models/pricing — checked 2026-12-17
+- Batch (Ministral 3 (3B)): 50% off input and output — https://docs.mistral.ai/models/pricing — checked 2026-12-17
+
+### DeepSeek
+- deepseek-v4-pro: input $1.32 / output $3.96 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-17
+- Prompt caching (deepseek-v4-pro): no separate write fee / read $0.044 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-17
+- deepseek-flash (V4.1 Flash): input $0.3 / output $1.2 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-17
+- Prompt caching (deepseek-flash (V4.1 Flash)): no separate write fee / read $0.006 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-17
+
+### Groq (open-weight models)
+- gpt-oss-120b: input $0.33 / output $0.71 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
+- Prompt caching (gpt-oss-120b): no separate write fee / read $0.165 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
+- Batch (gpt-oss-120b): 50% off input and output — https://console.groq.com/docs/models — checked 2026-12-17
+- gpt-oss-20b: input $0.17 / output $0.36 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
+- Prompt caching (gpt-oss-20b): no separate write fee / read $0.085 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
+- Batch (gpt-oss-20b): 50% off input and output — https://console.groq.com/docs/models — checked 2026-12-17
+- Qwen3.8-27B (preview): input $0.8 / output $4 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
+- Prompt caching (Qwen3.8-27B (preview)): not offered — https://console.groq.com/docs/models — checked 2026-12-17
+- Batch (Qwen3.8-27B (preview)): 50% off input and output — https://console.groq.com/docs/models — checked 2026-12-17
 
 ## 1. Prices by provider
 

@@ -16,7 +16,7 @@ In the first plan I chose Recharts for the savings chart, because a chart librar
 
 Two things changed my mind. First, the brief sets Lighthouse targets on the deployed mobile page, and a charting library adds JavaScript that the phone must download and run, which works against the Performance score. Second, the chart only needed to show five numbers as bars, which does not need a library at all. The CSS version also stacks into a simple column on phones, so it stayed readable on a narrow screen.
 
-The result was a lighter page, and the later Lighthouse run gave the home page 100 for Performance, Accessibility, Best Practices and SEO. TODO: add anything else you reversed, or what you would say about the cost of the change (for example, the bars have no hover tooltips).
+The result was a lighter page, and the later Lighthouse run gave the home page 100 for Performance, Accessibility, Best Practices and SEO. "I also replaced the default font with a rounded one after the first version looked too plain next to the design I wanted.
 
 ## 3. How my intake prompt evolved
 
@@ -30,7 +30,7 @@ The first Gemini model I tried had been retired for new users, so I chose gemini
 
 ## 4. How I used AI coding tools
 
-I used Claude, in a chat, for most of the build. It wrote the code files and the first drafts of the documents, and I pasted them into VS Code, ran them, and checked the output against numbers I could verify by hand or against the official pricing pages. TODO: name any other AI tool you used (for example an editor assistant), or write "none".
+I used Claude, in a chat, for most of the build. It wrote the code files and the first drafts of the documents, and I pasted them into VS Code, ran them, and checked the output against numbers I could verify by hand or against the official pricing pages. I also used Gemini and Chat GPT for learing most of the time.
 
 I did not trust it with secrets. I never pasted API keys into the chat, `.env.local` stays out of git, and production keys live only in Vercel's settings. I also did not take its prices or quality scores on trust: every number in the data file traces to an official page, and I compared the Claude Fable cached-input price against Anthropic's page myself.
 
@@ -38,10 +38,8 @@ One time the tool was wrong and I caught it: after the app was finished, it told
 
 ## 5. Self-rating (1 to 10)
 
-TODO. This is your own assessment, so write your own number and one sentence of reasoning for each:
-
-- **Discipline:** TODO / 10, because TODO
-- **Code quality:** TODO / 10, because TODO
-- **Design sense:** TODO / 10, because TODO
-- **Problem-solving:** TODO / 10, because TODO
-- **Product thinking:** TODO / 10, because TODO
+- **Discipline:** 6 / because I documented every step and added tests and CI, but I only started using Git on day 5 and left several required files until the last day.
+- **Code quality:** 7 / 10, because the cost engine is small, tested (24 tests) and passes lint and type-checks, but the intake and page components are longer than they should be.
+- **Design sense:** 7 / 10, because I chose a consistent green design and fixed the mobile layout and fonts, though I relied on an inspiration image rather than designing from scratch.
+- **Problem-solving:** 7 / 10, because I found causes by testing services separately, for example the email limit, but I needed help with several terminal and Git problems.
+- **Product thinking:** 6 / 10, because the app shows its assumptions and handles small and large savings differently, but I had not yet talked to real customers when I built it.

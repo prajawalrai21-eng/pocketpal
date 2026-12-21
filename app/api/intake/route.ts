@@ -42,8 +42,10 @@ export async function POST(req: Request) {
       );
     }
     return Response.json({ lines });
-  } catch {
-    // Details stay in the server logs, never shown to visitors.
+  } catch (err) {
+    // Details go to the server logs (status codes and short messages only, never the
+    // visitor's text or any key) and are never shown to visitors.
+    console.error("intake failed:", err instanceof Error ? err.message : "unknown error");
     return Response.json(
       { error: "The AI helper is unavailable right now. Please use the form." },
       { status: 502 }
